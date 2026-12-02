@@ -35,7 +35,8 @@ set(VFC_INSTALL ON CACHE BOOL "Allow installation for VFC components.")
 set(VFC_INSTALL_SET_RPATH ON CACHE BOOL "Set rpath for library and tool on installation.")
 
 if (APPLE AND NOT IOS AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
-	set(CMAKE_OSX_DEPLOYMENT_TARGET 10.11 CACHE STRING "Minimum macOS deployment version." FORCE)
+	# Default set based on minimum supported by latest version of Xcode.
+	set(CMAKE_OSX_DEPLOYMENT_TARGET 12.0 CACHE STRING "Minimum macOS deployment version." FORCE)
 endif()
 
 if (VFC_BUILD_TESTS)
@@ -68,7 +69,7 @@ endif()
 
 set(VFC_MAJOR_VERSION 2)
 set(VFC_MINOR_VERSION 1)
-set(VFC_PATCH_VERSION 6)
+set(VFC_PATCH_VERSION 7)
 set(VFC_VERSION ${VFC_MAJOR_VERSION}.${VFC_MINOR_VERSION}.${VFC_PATCH_VERSION})
 
 set(VFC_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
